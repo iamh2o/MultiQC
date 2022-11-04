@@ -59,8 +59,8 @@ class MultiqcModule(BaseMultiqcModule):
                         log.debug("Duplicate sample name found! Overwriting: {}".format(s_name))
                     # add the sample as a key to the verifybamid_data dictionary and the dictionary of values as the value
                     self.verifybamid_data[s_name] = parsed_data[s_name]
-                # add data source to multiqc_sources.txt
-                self.add_data_source(f, s_name)
+                    # add data source to multiqc_sources.txt
+                    self.add_data_source(f, s_name)
 
         # Filter to strip out ignored sample names as per config.yaml
         self.verifybamid_data = self.ignore_samples(self.verifybamid_data)
